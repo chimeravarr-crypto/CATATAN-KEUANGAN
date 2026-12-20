@@ -14,7 +14,6 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
           fontFamily: { sans: ['Quicksand', 'Inter', 'system-ui', '-apple-system', 'sans-serif'], cute: ['Quicksand', 'Inter', 'sans-serif'] },
           colors: {
             brand: {
@@ -101,7 +100,6 @@
   </style>
 </head>
 <body>
-  <!-- Decorative Soft Pink Butterflies Background -->
   <div class="butterfly-bg" aria-hidden="true">
     <svg class="bf-float" style="top:11%; left:4%; width:46px; height:46px;" viewBox="0 0 64 64" fill="none">
       <path d="M32 34C22 14 4 14 6 28C8 38 22 40 32 34Z" fill="#f9a8d4"/>
@@ -134,8 +132,8 @@
       <ellipse cx="32" cy="36" rx="2.3" ry="11" fill="#be185d" opacity="0.38"/>
     </svg>
   </div>
+
   <div class="app-shell">
-    <!-- Top Header -->
     <header class="sticky top-0 z-30 bg-[#fff5f8]/95 backdrop-blur border-b border-pink-200/80 px-4 py-3 md:px-6">
       <div class="flex items-center justify-between gap-3">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -151,11 +149,10 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-sm md:text-base font-bold text-brand-900 leading-tight truncate">Catatan Keuangan 🦋</h1>
-            <p class="text-[11px] text-slate-500 truncate" id="header-period">Desember 2026 • Data Google Sheets</p>
+            <p class="text-[11px] text-slate-500 truncate" id="header-period">Desember 2026 • Data Pribadi</p>
           </div>
         </div>
 
-        <!-- Desktop Tabs -->
         <nav class="desktop-nav items-center gap-1 bg-pink-100/80 p-1 rounded-2xl border border-pink-200/70" aria-label="Navigasi desktop">
           <button type="button" data-tab="ringkasan" class="tab-btn-desktop px-3 py-1.5 rounded-lg text-xs font-semibold transition">Ringkasan</button>
           <button type="button" data-tab="transaksi" class="tab-btn-desktop px-3 py-1.5 rounded-lg text-xs font-semibold transition">Transaksi</button>
@@ -167,19 +164,17 @@
           <button type="button" id="btn-desktop-add" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition">
             <i data-lucide="plus" class="w-4 h-4"></i> Catat
           </button>
-          <a href="https://docs.google.com/spreadsheets/d/1W47nbSUEec49lTfyVZVCGQvc6NNJ3oTXGFp-gLj5A_Q/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
+          <button type="button" data-goto="pengaturan"
              class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-pink-50 hover:bg-pink-100 text-brand-700 text-xs font-semibold border border-pink-200 transition"
-             title="Buka Google Sheets sumber">
-            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">Sheets</span>
-          </a>
+             title="Pengaturan Sinkronisasi">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Sinkron</span>
+          </button>
         </div>
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="px-4 py-4 md:px-6 md:py-5 space-y-4">
-      <!-- Period Filter Bar -->
       <div class="flex items-center justify-between gap-2 overflow-x-auto no-scrollbar pb-0.5">
         <div class="flex items-center gap-1.5" id="period-chips"></div>
         <button type="button" id="sync-badge" class="text-[11px] font-semibold text-brand-700 bg-white/90 border border-pink-200 px-2.5 py-1 rounded-full shrink-0 hover:bg-pink-50 transition">
@@ -189,26 +184,9 @@
 
       <!-- TAB: RINGKASAN -->
       <section id="view-ringkasan" class="tab-view space-y-4 fade-in">
-        <!-- Hero Balance Card -->
         <div class="hero-gradient rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
           <div class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-white/15 pointer-events-none"></div>
           <div class="absolute -left-10 -bottom-12 w-36 h-36 rounded-full bg-pink-100/20 pointer-events-none"></div>
-          <svg class="absolute right-4 top-3 w-16 h-16 opacity-35 pointer-events-none rotate-12" viewBox="0 0 64 64" fill="none">
-            <path d="M32 34C22 14 4 14 6 28C8 38 22 40 32 34Z" fill="#ffffff"/>
-            <path d="M32 34C42 14 60 14 58 28C56 38 42 40 32 34Z" fill="#ffe4ef"/>
-            <path d="M32 36C24 40 12 46 18 54C24 60 30 48 32 36Z" fill="#ffe4ef"/>
-            <path d="M32 36C40 40 52 46 46 54C40 60 34 48 32 36Z" fill="#ffffff"/>
-            <circle cx="19" cy="26" r="2.2" fill="#ec5b8d" opacity="0.55"/>
-            <circle cx="45" cy="26" r="2.2" fill="#ec5b8d" opacity="0.55"/>
-            <ellipse cx="32" cy="36" rx="2.2" ry="11" fill="#ffffff"/>
-          </svg>
-          <svg class="absolute right-20 bottom-2 w-10 h-10 opacity-30 pointer-events-none -rotate-12" viewBox="0 0 64 64" fill="none">
-            <path d="M32 34C22 14 4 14 6 28C8 38 22 40 32 34Z" fill="#ffe4ef"/>
-            <path d="M32 34C42 14 60 14 58 28C56 38 42 40 32 34Z" fill="#ffffff"/>
-            <path d="M32 36C24 40 12 46 18 54C24 60 30 48 32 36Z" fill="#ffffff"/>
-            <path d="M32 36C40 40 52 46 46 54C40 60 34 48 32 36Z" fill="#ffe4ef"/>
-            <ellipse cx="32" cy="36" rx="2" ry="10" fill="#ffffff"/>
-          </svg>
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="text-xs font-semibold text-pink-50">Sisa Saldo Bersih ✿</span>
@@ -240,7 +218,6 @@
           </div>
         </div>
 
-        <!-- Budget Alert Banner -->
         <div id="overbudget-banner" class="hidden rounded-2xl bg-pink-50 border border-pink-300/80 p-3.5 flex items-start gap-3">
           <div class="w-8 h-8 rounded-xl bg-pink-200/70 text-brand-700 flex items-center justify-center shrink-0">
             <i data-lucide="alert-triangle" class="w-4 h-4"></i>
@@ -252,7 +229,6 @@
           <button type="button" data-goto="anggaran" class="text-[11px] font-semibold text-brand-700 underline shrink-0">Cek</button>
         </div>
 
-        <!-- Quick Stats Row -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div class="bg-white rounded-2xl p-3.5 border border-pink-200/75 shadow-sm">
             <div class="text-[11px] text-slate-500 font-medium">Target Anggaran</div>
@@ -276,7 +252,6 @@
           </div>
         </div>
 
-        <!-- Charts Grid -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
           <div class="md:col-span-7 bg-white rounded-2xl p-4 border border-pink-200/75 shadow-sm">
             <div class="flex items-center justify-between mb-3">
@@ -305,7 +280,6 @@
           </div>
         </div>
 
-        <!-- Recent Transactions -->
         <div class="bg-white rounded-2xl p-4 border border-pink-200/75 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <h2 class="text-sm font-bold text-brand-900">Transaksi Terbaru 🦋</h2>
@@ -389,29 +363,11 @@
       <!-- TAB: PENGATURAN / SINKRONISASI -->
       <section id="view-pengaturan" class="tab-view hidden space-y-4 fade-in">
         <div class="bg-white rounded-2xl p-4 border border-pink-200/75 shadow-sm space-y-3">
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-              <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
-            </div>
-            <div class="min-w-0 flex-1">
-              <h2 class="text-sm font-bold text-brand-900">Terhubung ke Google Sheets 🦋</h2>
-              <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                Data awal aplikasi dimuat dari tab <strong>Catatan Transaksi</strong> dan <strong>Pengaturan Kategori</strong> milikmu. Semua catatan baru yang kamu tambah langsung tersimpan di browser HP ini.
-              </p>
-            </div>
-          </div>
-          <a href="https://docs.google.com/spreadsheets/d/1W47nbSUEec49lTfyVZVCGQvc6NNJ3oTXGFp-gLj5A_Q/edit?usp=sharing" target="_blank" rel="noopener noreferrer"
-             class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
-            <i data-lucide="external-link" class="w-4 h-4"></i> Buka Google Sheets Sumber
-          </a>
-        </div>
-
-        <div class="bg-white rounded-2xl p-4 border border-pink-200/75 shadow-sm space-y-3">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <h2 class="text-sm font-bold text-brand-900">Auto Push & Pull (Google Apps Script) 🦋</h2>
+              <h2 class="text-sm font-bold text-brand-900">Sinkronisasi Google Sheets (Pakai PIN) 🔒</h2>
               <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
-                Otomatis tarik data saat aplikasi dibuka & kirim setiap kali kamu catat/edit/hapus transaksi. <strong>0 kredit backend Netlify</strong> karena langsung ke Google Sheets.
+                Aman untuk GitHub Pages: data transaksimu tidak disimpan di kode HTML publik. Masukkan URL Web App & PIN rahasia dari Apps Script.
               </p>
             </div>
             <span id="cloud-status-pill" class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Belum terhubung</span>
@@ -419,11 +375,17 @@
 
           <div class="space-y-2">
             <label for="input-script-url" class="block text-[11px] font-semibold text-slate-700">URL Web App Google Apps Script</label>
+            <input type="url" id="input-script-url" placeholder="https://script.google.com/macros/s/.../exec"
+                   class="w-full text-xs bg-pink-50/60 border border-pink-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
+          </div>
+
+          <div class="space-y-2">
+            <label for="input-sync-pin" class="block text-[11px] font-semibold text-slate-700">PIN Rahasia (harus sama dengan di Code.gs)</label>
             <div class="flex gap-2">
-              <input type="url" id="input-script-url" placeholder="https://script.google.com/macros/s/.../exec"
+              <input type="password" id="input-sync-pin" placeholder="Masukkan PIN rahasia"
                      class="flex-1 text-xs bg-pink-50/60 border border-pink-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-500/40" />
-              <button type="button" id="btn-save-script-url" class="px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0 transition">
-                Simpan
+              <button type="button" id="btn-save-script-url" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shrink-0 transition">
+                Simpan & Tarik
               </button>
             </div>
           </div>
@@ -456,18 +418,18 @@
             </div>
             <ol class="text-[10px] text-slate-600 space-y-1 list-decimal list-inside leading-relaxed">
               <li>Buka Google Sheets → <strong>Ekstensi</strong> → <strong>Apps Script</strong>.</li>
-              <li>Hapus kode lama, tempel kode dari tombol <strong>Salin Code.gs</strong>, lalu simpan.</li>
-              <li>Klik <strong>Deploy → Deployment baru → Aplikasi Web</strong> (Akses: <strong>Siapa saja</strong>), lalu tempel URL <code>/exec</code> di atas.</li>
+              <li>Hapus kode lama, tempel kode dari tombol <strong>Salin Code.gs</strong>, lalu ubah <code>SECRET_PIN</code> sesuai keinginanmu.</li>
+              <li>Klik <strong>Deploy → Deployment baru → Aplikasi Web</strong> (Akses: <strong>Siapa saja</strong>), lalu tempel URL <code>/exec</code> & PIN di atas.</li>
             </ol>
           </div>
         </div>
 
         <div class="bg-white rounded-2xl p-4 border border-pink-200/75 shadow-sm space-y-3">
           <h2 class="text-sm font-bold text-slate-900">Export & Import Data</h2>
-          <p class="text-xs text-slate-500">Sinkronkan perubahan antara HP dan Google Sheets dengan mudah lewat file CSV atau salin teks.</p>
+          <p class="text-xs text-slate-500">Cadangkan atau impor transaksi secara manual lewat file CSV.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <button type="button" id="btn-export-csv" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">
-              <i data-lucide="download" class="w-4 h-4"></i> Unduh CSV (Siap ke Sheets)
+              <i data-lucide="download" class="w-4 h-4"></i> Unduh CSV
             </button>
             <button type="button" id="btn-copy-tsv" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
               <i data-lucide="copy" class="w-4 h-4"></i> Salin Tabel untuk Tempel
@@ -475,10 +437,9 @@
           </div>
           <div class="pt-2 border-t border-slate-100">
             <label for="input-import-csv" class="w-full cursor-pointer flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl border-2 border-dashed border-slate-300 hover:border-brand-500 hover:bg-emerald-50/40 text-slate-700 text-xs font-semibold transition">
-              <i data-lucide="upload" class="w-4 h-4"></i> Import File CSV dari Google Sheets
+              <i data-lucide="upload" class="w-4 h-4"></i> Import File CSV
             </label>
             <input type="file" id="input-import-csv" accept=".csv,text/csv" class="hidden" />
-            <p class="text-[10px] text-slate-400 mt-1.5 text-center">Di Google Sheets: File → Download → Comma-separated values (.csv)</p>
           </div>
         </div>
 
@@ -494,8 +455,8 @@
 
         <div class="bg-white rounded-2xl p-4 border border-rose-200/80 shadow-sm flex items-center justify-between gap-3">
           <div>
-            <h2 class="text-sm font-bold text-rose-800">Reset ke Data Awal Sheets</h2>
-            <p class="text-[11px] text-slate-500">Kembalikan 77 transaksi & target anggaran asli.</p>
+            <h2 class="text-sm font-bold text-rose-800">Bersihkan Data Lokal</h2>
+            <p class="text-[11px] text-slate-500">Hapus cache transaksi di browser HP ini.</p>
           </div>
           <button type="button" id="btn-reset-data" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold shrink-0 transition">
             Reset
@@ -517,7 +478,7 @@
         </button>
         <div class="flex items-center justify-center">
           <button type="button" id="btn-mobile-add" aria-label="Tambah transaksi"
-                  class="w-13 h-13 w-12 h-12 -mt-5 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 hover:from-brand-500 hover:to-brand-700 active:scale-95 text-white shadow-lg shadow-pink-400/50 ring-4 ring-[#fff5f8] flex items-center justify-center transition">
+                  class="w-12 h-12 -mt-5 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 hover:from-brand-500 hover:to-brand-700 active:scale-95 text-white shadow-lg shadow-pink-400/50 ring-4 ring-[#fff5f8] flex items-center justify-center transition">
             <i data-lucide="plus" class="w-6 h-6"></i>
           </button>
         </div>
@@ -545,14 +506,11 @@
 
       <form id="form-tx" class="space-y-3.5">
         <input type="hidden" id="tx-id" />
-
-        <!-- Jenis Toggle -->
         <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
           <button type="button" data-jenis="Pengeluaran" class="jenis-toggle py-2 rounded-lg text-xs font-bold transition">Pengeluaran</button>
           <button type="button" data-jenis="Pemasukan" class="jenis-toggle py-2 rounded-lg text-xs font-bold transition">Pemasukan</button>
         </div>
 
-        <!-- Nominal -->
         <div>
           <label class="block text-[11px] font-semibold text-slate-600 mb-1" for="tx-nominal">Nominal (Rp)</label>
           <div class="relative">
@@ -635,7 +593,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Konfirmasi Hapus / Reset -->
+  <!-- MODAL: Konfirmasi -->
   <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="sheet-up w-full max-w-xs bg-white rounded-3xl p-5 shadow-2xl text-center space-y-3">
       <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
@@ -650,30 +608,241 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-[60] bg-brand-600 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl shadow-pink-300/60 flex items-center gap-2">
     <span id="toast-msg">Tersimpan</span>
   </div>
 
   <script>
-    const SHEETS_URL = "https://docs.google.com/spreadsheets/d/1W47nbSUEec49lTfyVZVCGQvc6NNJ3oTXGFp-gLj5A_Q/edit?usp=sharing";
-    const STORAGE_KEY = "keuangan_app_v1_state";
-    const APPS_SCRIPT_CODE = "/**\n * Google Apps Script \u2014 Sinkronisasi 2 Arah (Auto Push & Pull)\n * Catatan Keuangan Bulanan - Desember 2026\n * Spreadsheet ID: 1W47nbSUEec49lTfyVZVCGQvc6NNJ3oTXGFp-gLj5A_Q\n *\n * CARA PASANG (GRATIS 100%, TANPA HABISKAN KREDIT NETLIFY):\n * 1. Buka Google Sheets kamu -> menu Ekstensi (Extensions) -> Apps Script.\n * 2. Hapus kode lama di Code.gs, lalu tempel seluruh kode ini.\n * 3. Klik Simpan (ikon disket) -> Deploy -> Deployment Baru (New deployment).\n * 4. Pilih jenis: Aplikasi Web (Web app).\n *    - Jalankan sebagai (Execute as): Saya (Me)\n *    - Yang memiliki akses (Who has access): Siapa saja (Anyone)\n * 5. Klik Deploy -> Salin URL Web App (berakhiran /exec).\n * 6. Tempel URL tersebut di tab \"Sinkron\" pada aplikasi HP kamu!\n */\n\nconst SHEET_TX = 'Catatan Transaksi';\nconst SHEET_CFG = 'Pengaturan Kategori';\nconst TX_START_ROW = 5;\nconst CFG_START_ROW = 5;\n\nfunction doGet(e) {\n  try {\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    const wsTx = ss.getSheetByName(SHEET_TX);\n    const wsCfg = ss.getSheetByName(SHEET_CFG);\n\n    const transactions = [];\n    if (wsTx && wsTx.getLastRow() >= TX_START_ROW) {\n      const numRows = wsTx.getLastRow() - TX_START_ROW + 1;\n      const values = wsTx.getRange(TX_START_ROW, 1, numRows, 8).getValues();\n      let prevDate = '2026-12-02';\n      for (let i = 0; i < values.length; i++) {\n        const row = values[i];\n        const jenis = String(row[2] || '').trim();\n        const nom = parseNumber_(row[6]);\n        if (!jenis && !nom) continue;\n        const tgl = normalizeDate_(row[1], prevDate);\n        prevDate = tgl;\n        transactions.push({\n          id: String(row[0] || ('t' + (i + 1))).trim(),\n          tanggal: tgl,\n          jenis: jenis || 'Pengeluaran',\n          kategori: String(row[3] || '').trim(),\n          deskripsi: String(row[4] || '').trim(),\n          metode: String(row[5] || 'Tunai (Cash)').trim(),\n          nominal: nom,\n          catatan: String(row[7] || '').trim()\n        });\n      }\n    }\n\n    const expenseCats = [];\n    const incomeCats = [];\n    const methods = [];\n    if (wsCfg && wsCfg.getLastRow() >= CFG_START_ROW) {\n      const cfgRows = wsCfg.getRange(CFG_START_ROW, 1, Math.max(wsCfg.getLastRow() - CFG_START_ROW + 1, 1), 11).getValues();\n      for (let i = 0; i < cfgRows.length; i++) {\n        const r = cfgRows[i];\n        const expName = String(r[1] || '').trim();\n        if (expName && expName.toUpperCase() !== 'TOTAL TARGET ANGGARAN') {\n          expenseCats.push({\n            name: expName,\n            target: parseNumber_(r[2]),\n            desc: String(r[3] || '').trim()\n          });\n        }\n        const incName = String(r[6] || '').trim();\n        if (incName) {\n          incomeCats.push({\n            name: incName,\n            desc: String(r[7] || '').trim()\n          });\n        }\n        const mName = String(r[10] || '').trim();\n        if (mName) methods.push(mName);\n      }\n    }\n\n    return jsonResponse_({\n      ok: true,\n      updatedAt: new Date().toISOString(),\n      transactions: transactions,\n      expenseCats: expenseCats,\n      incomeCats: incomeCats,\n      methods: methods\n    });\n  } catch (err) {\n    return jsonResponse_({ ok: false, error: String(err) });\n  }\n}\n\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(10000);\n  try {\n    const body = JSON.parse((e.postData && e.postData.contents) ? e.postData.contents : '{}');\n    const action = body.action || '';\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    const wsTx = ss.getSheetByName(SHEET_TX);\n    const wsCfg = ss.getSheetByName(SHEET_CFG);\n\n    if (action === 'upsert_tx' && body.tx) {\n      upsertTx_(wsTx, body.tx);\n      return jsonResponse_({ ok: true, action: action, id: body.tx.id, updatedAt: new Date().toISOString() });\n    }\n\n    if (action === 'delete_tx' && body.id) {\n      deleteTx_(wsTx, String(body.id));\n      return jsonResponse_({ ok: true, action: action, id: body.id, updatedAt: new Date().toISOString() });\n    }\n\n    if (action === 'update_budget' && body.name) {\n      updateBudget_(wsCfg, String(body.name), parseNumber_(body.target));\n      return jsonResponse_({ ok: true, action: action, updatedAt: new Date().toISOString() });\n    }\n\n    if (action === 'replace_all' && Array.isArray(body.transactions)) {\n      replaceAllTx_(wsTx, body.transactions);\n      return jsonResponse_({ ok: true, action: action, count: body.transactions.length, updatedAt: new Date().toISOString() });\n    }\n\n    return jsonResponse_({ ok: false, error: 'Aksi tidak dikenali: ' + action });\n  } catch (err) {\n    return jsonResponse_({ ok: false, error: String(err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\nfunction upsertTx_(ws, tx) {\n  if (!ws) throw new Error('Tab Catatan Transaksi tidak ditemukan');\n  const lastRow = ws.getLastRow();\n  const rowData = [\n    String(tx.id || ''),\n    formatDateForSheet_(tx.tanggal),\n    String(tx.jenis || 'Pengeluaran'),\n    String(tx.kategori || ''),\n    String(tx.deskripsi || ''),\n    String(tx.metode || 'Tunai (Cash)'),\n    parseNumber_(tx.nominal),\n    String(tx.catatan || '')\n  ];\n\n  if (lastRow >= TX_START_ROW) {\n    const ids = ws.getRange(TX_START_ROW, 1, lastRow - TX_START_ROW + 1, 1).getValues();\n    for (let i = 0; i < ids.length; i++) {\n      if (String(ids[i][0] || '').trim() === rowData[0]) {\n        ws.getRange(TX_START_ROW + i, 1, 1, 8).setValues([rowData]);\n        return;\n      }\n    }\n  }\n  const targetRow = Math.max(lastRow + 1, TX_START_ROW);\n  ws.getRange(targetRow, 1, 1, 8).setValues([rowData]);\n}\n\nfunction deleteTx_(ws, id) {\n  if (!ws || ws.getLastRow() < TX_START_ROW) return;\n  const numRows = ws.getLastRow() - TX_START_ROW + 1;\n  const ids = ws.getRange(TX_START_ROW, 1, numRows, 1).getValues();\n  for (let i = ids.length - 1; i >= 0; i--) {\n    if (String(ids[i][0] || '').trim() === id) {\n      ws.deleteRow(TX_START_ROW + i);\n      return;\n    }\n  }\n}\n\nfunction updateBudget_(ws, catName, target) {\n  if (!ws || ws.getLastRow() < CFG_START_ROW) return;\n  const numRows = ws.getLastRow() - CFG_START_ROW + 1;\n  const names = ws.getRange(CFG_START_ROW, 2, numRows, 1).getValues();\n  for (let i = 0; i < names.length; i++) {\n    if (String(names[i][0] || '').trim() === catName) {\n      ws.getRange(CFG_START_ROW + i, 3).setValue(target);\n      return;\n    }\n  }\n}\n\nfunction replaceAllTx_(ws, list) {\n  if (!ws) throw new Error('Tab Catatan Transaksi tidak ditemukan');\n  const lastRow = ws.getLastRow();\n  if (lastRow >= TX_START_ROW) {\n    ws.getRange(TX_START_ROW, 1, lastRow - TX_START_ROW + 1, 8).clearContent();\n  }\n  if (!list.length) return;\n  const rows = list.map(function (tx) {\n    return [\n      String(tx.id || ''),\n      formatDateForSheet_(tx.tanggal),\n      String(tx.jenis || 'Pengeluaran'),\n      String(tx.kategori || ''),\n      String(tx.deskripsi || ''),\n      String(tx.metode || 'Tunai (Cash)'),\n      parseNumber_(tx.nominal),\n      String(tx.catatan || '')\n    ];\n  });\n  ws.getRange(TX_START_ROW, 1, rows.length, 8).setValues(rows);\n}\n\nfunction formatDateForSheet_(iso) {\n  const s = String(iso || '').trim();\n  const m = s.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);\n  if (m) return m[3] + '/' + m[2] + '/' + m[1];\n  return s;\n}\n\nfunction normalizeDate_(val, fallback) {\n  if (!val) return fallback || '2026-12-02';\n  if (Object.prototype.toString.call(val) === '[object Date]' && !isNaN(val.getTime())) {\n    const y = val.getFullYear();\n    const mo = String(val.getMonth() + 1).padStart(2, '0');\n    const d = String(val.getDate()).padStart(2, '0');\n    return y + '-' + mo + '-' + d;\n  }\n  const s = String(val).trim();\n  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(s)) return s;\n  if (s.indexOf('/') !== -1) {\n    const p = s.split('/');\n    if (p.length === 3) {\n      let d = parseInt(p[0], 10);\n      let m = parseInt(p[1], 10);\n      const y = parseInt(p[2], 10);\n      if (m > 12) { const t = d; d = m; m = t; }\n      return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');\n    }\n  }\n  return s;\n}\n\nfunction parseNumber_(v) {\n  if (typeof v === 'number') return Math.round(v);\n  const s = String(v || '').replace(/[^\\d-]/g, '');\n  return parseInt(s, 10) || 0;\n}\n\nfunction jsonResponse_(obj) {\n  return ContentService\n    .createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n";
+    const STORAGE_KEY = "keuangan_app_v2_state";
+
+    const APPS_SCRIPT_CODE = `// Ganti dengan PIN rahasia kamu sendiri (JANGAN taruh PIN ini di HTML GitHub!)
+const SECRET_PIN = "240899";
+
+const SHEET_TX = 'Catatan Transaksi';
+const SHEET_CFG = 'Pengaturan Kategori';
+const TX_START_ROW = 5;
+const CFG_START_ROW = 5;
+
+function doGet(e) {
+  try {
+    const inputPin = String((e && e.parameter && e.parameter.pin) || '');
+    if (inputPin !== SECRET_PIN) {
+      return jsonResponse_({ ok: false, error: 'PIN salah atau tidak diisi!' });
+    }
+
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const wsTx = ss.getSheetByName(SHEET_TX);
+    const wsCfg = ss.getSheetByName(SHEET_CFG);
+
+    const transactions = [];
+    if (wsTx && wsTx.getLastRow() >= TX_START_ROW) {
+      const numRows = wsTx.getLastRow() - TX_START_ROW + 1;
+      const values = wsTx.getRange(TX_START_ROW, 1, numRows, 8).getValues();
+      let prevDate = '2026-12-02';
+      for (let i = 0; i < values.length; i++) {
+        const row = values[i];
+        const jenis = String(row[2] || '').trim();
+        const nom = parseNumber_(row[6]);
+        if (!jenis && !nom) continue;
+        const tgl = normalizeDate_(row[1], prevDate);
+        prevDate = tgl;
+        transactions.push({
+          id: String(row[0] || ('t' + (i + 1))).trim(),
+          tanggal: tgl,
+          jenis: jenis || 'Pengeluaran',
+          kategori: String(row[3] || '').trim(),
+          deskripsi: String(row[4] || '').trim(),
+          metode: String(row[5] || 'Tunai (Cash)').trim(),
+          nominal: nom,
+          catatan: String(row[7] || '').trim()
+        });
+      }
+    }
+
+    const expenseCats = [];
+    const incomeCats = [];
+    const methods = [];
+    if (wsCfg && wsCfg.getLastRow() >= CFG_START_ROW) {
+      const cfgRows = wsCfg.getRange(CFG_START_ROW, 1, Math.max(wsCfg.getLastRow() - CFG_START_ROW + 1, 1), 11).getValues();
+      for (let i = 0; i < cfgRows.length; i++) {
+        const r = cfgRows[i];
+        const expName = String(r[1] || '').trim();
+        if (expName && expName.toUpperCase() !== 'TOTAL TARGET ANGGARAN') {
+          expenseCats.push({ name: expName, target: parseNumber_(r[2]), desc: String(r[3] || '').trim() });
+        }
+        const incName = String(r[6] || '').trim();
+        if (incName) incomeCats.push({ name: incName, desc: String(r[7] || '').trim() });
+        const mName = String(r[10] || '').trim();
+        if (mName) methods.push(mName);
+      }
+    }
+
+    return jsonResponse_({
+      ok: true,
+      updatedAt: new Date().toISOString(),
+      transactions: transactions,
+      expenseCats: expenseCats,
+      incomeCats: incomeCats,
+      methods: methods
+    });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: String(err) });
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const body = JSON.parse((e.postData && e.postData.contents) ? e.postData.contents : '{}');
+    if (String(body.pin || '') !== SECRET_PIN) {
+      return jsonResponse_({ ok: false, error: 'PIN salah atau tidak diisi!' });
+    }
+
+    const action = body.action || '';
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const wsTx = ss.getSheetByName(SHEET_TX);
+    const wsCfg = ss.getSheetByName(SHEET_CFG);
+
+    if (action === 'upsert_tx' && body.tx) {
+      upsertTx_(wsTx, body.tx);
+      return jsonResponse_({ ok: true, action: action, id: body.tx.id, updatedAt: new Date().toISOString() });
+    }
+    if (action === 'delete_tx' && body.id) {
+      deleteTx_(wsTx, String(body.id));
+      return jsonResponse_({ ok: true, action: action, id: body.id, updatedAt: new Date().toISOString() });
+    }
+    if (action === 'update_budget' && body.name) {
+      updateBudget_(wsCfg, String(body.name), parseNumber_(body.target));
+      return jsonResponse_({ ok: true, action: action, updatedAt: new Date().toISOString() });
+    }
+    if (action === 'replace_all' && Array.isArray(body.transactions)) {
+      replaceAllTx_(wsTx, body.transactions);
+      return jsonResponse_({ ok: true, action: action, count: body.transactions.length, updatedAt: new Date().toISOString() });
+    }
+    return jsonResponse_({ ok: false, error: 'Aksi tidak dikenali: ' + action });
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function upsertTx_(ws, tx) {
+  if (!ws) throw new Error('Tab Catatan Transaksi tidak ditemukan');
+  const lastRow = ws.getLastRow();
+  const rowData = [
+    String(tx.id || ''),
+    formatDateForSheet_(tx.tanggal),
+    String(tx.jenis || 'Pengeluaran'),
+    String(tx.kategori || ''),
+    String(tx.deskripsi || ''),
+    String(tx.metode || 'Tunai (Cash)'),
+    parseNumber_(tx.nominal),
+    String(tx.catatan || '')
+  ];
+  if (lastRow >= TX_START_ROW) {
+    const ids = ws.getRange(TX_START_ROW, 1, lastRow - TX_START_ROW + 1, 1).getValues();
+    for (let i = 0; i < ids.length; i++) {
+      if (String(ids[i][0] || '').trim() === rowData[0]) {
+        ws.getRange(TX_START_ROW + i, 1, 1, 8).setValues([rowData]);
+        return;
+      }
+    }
+  }
+  ws.getRange(Math.max(lastRow + 1, TX_START_ROW), 1, 1, 8).setValues([rowData]);
+}
+
+function deleteTx_(ws, id) {
+  if (!ws || ws.getLastRow() < TX_START_ROW) return;
+  const ids = ws.getRange(TX_START_ROW, 1, ws.getLastRow() - TX_START_ROW + 1, 1).getValues();
+  for (let i = ids.length - 1; i >= 0; i--) {
+    if (String(ids[i][0] || '').trim() === id) {
+      ws.deleteRow(TX_START_ROW + i);
+      return;
+    }
+  }
+}
+
+function updateBudget_(ws, catName, target) {
+  if (!ws || ws.getLastRow() < CFG_START_ROW) return;
+  const names = ws.getRange(CFG_START_ROW, 2, ws.getLastRow() - CFG_START_ROW + 1, 1).getValues();
+  for (let i = 0; i < names.length; i++) {
+    if (String(names[i][0] || '').trim() === catName) {
+      ws.getRange(CFG_START_ROW + i, 3).setValue(target);
+      return;
+    }
+  }
+}
+
+function replaceAllTx_(ws, list) {
+  if (!ws) throw new Error('Tab Catatan Transaksi tidak ditemukan');
+  const lastRow = ws.getLastRow();
+  if (lastRow >= TX_START_ROW) {
+    ws.getRange(TX_START_ROW, 1, lastRow - TX_START_ROW + 1, 8).clearContent();
+  }
+  if (!list.length) return;
+  const rows = list.map(function (tx) {
+    return [
+      String(tx.id || ''),
+      formatDateForSheet_(tx.tanggal),
+      String(tx.jenis || 'Pengeluaran'),
+      String(tx.kategori || ''),
+      String(tx.deskripsi || ''),
+      String(tx.metode || 'Tunai (Cash)'),
+      parseNumber_(tx.nominal),
+      String(tx.catatan || '')
+    ];
+  });
+  ws.getRange(TX_START_ROW, 1, rows.length, 8).setValues(rows);
+}
+
+function formatDateForSheet_(iso) {
+  const m = String(iso || '').trim().match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+  return m ? (m[3] + '/' + m[2] + '/' + m[1]) : String(iso || '').trim();
+}
+
+function normalizeDate_(val, fallback) {
+  if (!val) return fallback || '2026-12-02';
+  if (Object.prototype.toString.call(val) === '[object Date]' && !isNaN(val.getTime())) {
+    return val.getFullYear() + '-' + String(val.getMonth() + 1).padStart(2, '0') + '-' + String(val.getDate()).padStart(2, '0');
+  }
+  const s = String(val).trim();
+  if (/^\\d{4}-\\d{2}-\\d{2}$/.test(s)) return s;
+  if (s.indexOf('/') !== -1) {
+    const p = s.split('/');
+    if (p.length === 3) {
+      let d = parseInt(p[0], 10), m = parseInt(p[1], 10), y = parseInt(p[2], 10);
+      if (m > 12) { const t = d; d = m; m = t; }
+      return y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    }
+  }
+  return s;
+}
+
+function parseNumber_(v) {
+  if (typeof v === 'number') return Math.round(v);
+  return parseInt(String(v || '').replace(/[^\\d-]/g, ''), 10) || 0;
+}
+
+function jsonResponse_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}`;
 
     const DEFAULT_EXPENSE_CATS = [
       { name: "Kos & Utilitas", target: 1950000, desc: "Biaya sewa kos bulanan, token listrik PLN, air, dan iuran sampah", color: "#ec5b8d" },
       { name: "Makan & Minum", target: 1800000, desc: "Makan sehari-hari, lauk masak, air galon, dan kuliner santai", color: "#f9a8d4" },
-      { name: "Operasional Kerja & Bensin", target: 1200000, desc: "Bahan bakar motor/mobil (Pertalite), servis rutin, ganti oli, parkir", color: "#c084fc" },
-      { name: "Kebutuhan Peliharaan", target: 1200000, desc: "Pakan basah & kering kucing, pasir gumpal, vitamin & grooming", color: "#fdba74" },
-      { name: "Belanja & Kebutuhan Harian", target: 750000, desc: "Sabun, sampo, deterjen, pasta gigi, skincare, dan perlengkapan kos", color: "#f472b6" },
-      { name: "Tabungan & Dana Darurat", target: 1500000, desc: "Setoran tabungan berjangka, reksadana, dan pos dana siaga darurat", color: "#a7f3d0" },
-      { name: "Hiburan & Lain-lain", target: 500000, desc: "Langganan streaming, nonton bioskop, nongkrong, dan tak terduga", color: "#e9d5ff" }
+      { name: "Operasional Kerja & Bensin", target: 1200000, desc: "Bahan bakar motor/mobil, servis rutin, ganti oli, parkir", color: "#c084fc" },
+      { name: "Kebutuhan Peliharaan", target: 1200000, desc: "Pakan basah & kering, pasir gumpal, vitamin & grooming", color: "#fdba74" },
+      { name: "Belanja & Kebutuhan Harian", target: 750000, desc: "Sabun, sampo, deterjen, dan perlengkapan harian", color: "#f472b6" },
+      { name: "Tabungan & Dana Darurat", target: 1500000, desc: "Setoran tabungan, reksadana, dan dana darurat", color: "#a7f3d0" },
+      { name: "Hiburan & Lain-lain", target: 500000, desc: "Langganan, hiburan, dan pengeluaran tak terduga", color: "#e9d5ff" }
     ];
 
     const DEFAULT_INCOME_CATS = [
       { name: "Pendapatan Harian / Utama", desc: "Gaji pokok bulanan dan pendapatan rutin utama" },
-      { name: "Bonus & Insentif", desc: "Bonus performa, lembur, insentif kerja, dan reward project" },
-      { name: "Pendapatan Tambahan", desc: "Freelance, proyek sampingan, komisi, jualan, dividen/cashback" }
+      { name: "Bonus & Insentif", desc: "Bonus performa, lembur, dan insentif kerja" },
+      { name: "Pendapatan Tambahan", desc: "Freelance, proyek sampingan, dan komisi" }
     ];
 
     const DEFAULT_METHODS = [
@@ -684,7 +853,8 @@
       "Kartu Debit / Kredit"
     ];
 
-    const INITIAL_TRANSACTIONS = [{"id": "t1", "tanggal": "2026-12-02", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "Saldo utama", "metode": "Tunai (Cash)", "nominal": 908000, "catatan": "saldo"}, {"id": "t2", "tanggal": "2026-12-02", "jenis": "Pengeluaran", "kategori": "Operasional Kerja & Bensin", "deskripsi": "laundry", "metode": "QRIS", "nominal": 91500, "catatan": "laundry dan kresek"}, {"id": "t3", "tanggal": "2026-12-02", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "makan siang libur", "metode": "Tunai (Cash)", "nominal": 48000, "catatan": "tahu grenceng dan parkir 2000"}, {"id": "t4", "tanggal": "2026-12-02", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "indomaret", "metode": "Tunai (Cash)", "nominal": 23000, "catatan": "susu"}, {"id": "t5", "tanggal": "2026-12-02", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "alfamart", "metode": "Tunai (Cash)", "nominal": 92000, "catatan": "spaghetti, saosnya, keju,bombay"}, {"id": "t6", "tanggal": "2026-12-03", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "Madura mart", "metode": "Tunai (Cash)", "nominal": 20000, "catatan": "beras, sosis, cemilan"}, {"id": "t7", "tanggal": "2026-12-03", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "pasar", "metode": "Tunai (Cash)", "nominal": 82000, "catatan": "ati 2kg, cemilan"}, {"id": "t8", "tanggal": "2026-12-03", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "indogrosir", "metode": "QRIS", "nominal": 75000, "catatan": "tisu, air galon,tisu basah, shampoo,sabun mandi"}, {"id": "t9", "tanggal": "2026-12-03", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura", "metode": "QRIS", "nominal": 17000, "catatan": "beras dan salbutamol"}, {"id": "t10", "tanggal": "2026-12-03", "jenis": "Pengeluaran", "kategori": "Operasional Kerja & Bensin", "deskripsi": "pertamina", "metode": "Tunai (Cash)", "nominal": 35000, "catatan": "pertalite"}, {"id": "t11", "tanggal": "2026-12-03", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "gojek", "metode": "E-Wallet (GoPay / OVO / ShopeePay)", "nominal": 263000, "catatan": "gojek"}, {"id": "t12", "tanggal": "2026-12-04", "jenis": "Pengeluaran", "kategori": "Operasional Kerja & Bensin", "deskripsi": "pertamina", "metode": "Tunai (Cash)", "nominal": 49000, "catatan": ""}, {"id": "t13", "tanggal": "2026-12-04", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "makan siang kerja", "metode": "Tunai (Cash)", "nominal": 21000, "catatan": "ack"}, {"id": "t14", "tanggal": "2026-12-04", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura mart", "metode": "Tunai (Cash)", "nominal": 30000, "catatan": ""}, {"id": "t15", "tanggal": "2026-12-04", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "gorengan", "metode": "Tunai (Cash)", "nominal": 10000, "catatan": ""}, {"id": "t16", "tanggal": "2026-12-04", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "gojek", "metode": "Tunai (Cash)", "nominal": 298000, "catatan": ""}, {"id": "t17", "tanggal": "2026-12-04", "jenis": "Pemasukan", "kategori": "Bonus & Insentif", "deskripsi": "bunda+tip", "metode": "Transfer Bank / BCA", "nominal": 81000, "catatan": ""}, {"id": "t18", "tanggal": "2026-12-05", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "makan siang kerja", "metode": "Tunai (Cash)", "nominal": 13000, "catatan": "ack"}, {"id": "t19", "tanggal": "2026-12-05", "jenis": "Pengeluaran", "kategori": "Operasional Kerja & Bensin", "deskripsi": "pertamina", "metode": "Tunai (Cash)", "nominal": 30000, "catatan": ""}, {"id": "t20", "tanggal": "2026-12-05", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "madura mart", "metode": "Tunai (Cash)", "nominal": 5000, "catatan": ""}, {"id": "t21", "tanggal": "2026-12-05", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "indogrosir", "metode": "Tunai (Cash)", "nominal": 62000, "catatan": ""}, {"id": "t22", "tanggal": "2026-12-05", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "batubulan", "metode": "Tunai (Cash)", "nominal": 23000, "catatan": ""}, {"id": "t23", "tanggal": "2026-12-05", "jenis": "Pemasukan", "kategori": "Pendapatan Tambahan", "deskripsi": "event", "metode": "Tunai (Cash)", "nominal": 332000, "catatan": ""}, {"id": "t24", "tanggal": "2026-12-05", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "gojek", "metode": "Transfer Bank / BCA", "nominal": 332000, "catatan": ""}, {"id": "t25", "tanggal": "2026-12-05", "jenis": "Pemasukan", "kategori": "Bonus & Insentif", "deskripsi": "bunda+tip", "metode": "Tunai (Cash)", "nominal": 90000, "catatan": ""}, {"id": "t26", "tanggal": "2026-12-06", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "gojek", "metode": "Tunai (Cash)", "nominal": 300000, "catatan": ""}, {"id": "t27", "tanggal": "2026-12-06", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "indomaret", "metode": "Tunai (Cash)", "nominal": 50000, "catatan": ""}, {"id": "t28", "tanggal": "2026-12-06", "jenis": "Pengeluaran", "kategori": "Operasional Kerja & Bensin", "deskripsi": "pertamina", "metode": "Tunai (Cash)", "nominal": 25000, "catatan": ""}, {"id": "t29", "tanggal": "2026-12-06", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "makan siang kerja", "metode": "Tunai (Cash)", "nominal": 13000, "catatan": ""}, {"id": "t30", "tanggal": "2026-12-06", "jenis": "Pengeluaran", "kategori": "Hiburan & Lain-lain", "deskripsi": "pulsa listrik", "metode": "Tunai (Cash)", "nominal": 26500, "catatan": ""}, {"id": "t31", "tanggal": "2026-12-07", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "apotek", "metode": "Tunai (Cash)", "nominal": 5000, "catatan": "salbutamol"}, {"id": "t32", "tanggal": "2026-12-07", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "indogrosir", "metode": "Transfer Bank / BCA", "nominal": 80000, "catatan": ""}, {"id": "t33", "tanggal": "2026-12-07", "jenis": "Pengeluaran", "kategori": "Operasional Kerja & Bensin", "deskripsi": "pertamina", "metode": "Tunai (Cash)", "nominal": 30000, "catatan": ""}, {"id": "t34", "tanggal": "2026-12-07", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura mart", "metode": "Tunai (Cash)", "nominal": 35000, "catatan": ""}, {"id": "t35", "tanggal": "2026-12-07", "jenis": "Pengeluaran", "kategori": "Kebutuhan Peliharaan", "deskripsi": "pasar", "metode": "Tunai (Cash)", "nominal": 64000, "catatan": ""}, {"id": "t36", "tanggal": "2026-12-07", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "gojek", "metode": "Transfer Bank / BCA", "nominal": 128000, "catatan": ""}, {"id": "t37", "tanggal": "2026-12-08", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "gojek", "metode": "Transfer Bank / BCA", "nominal": 335000, "catatan": ""}, {"id": "t38", "tanggal": "2026-12-08", "jenis": "Pengeluaran", "kategori": "Kos & Utilitas", "deskripsi": "bayar kos", "metode": "Transfer Bank / BCA", "nominal": 1950000, "catatan": ""}, {"id": "t39", "tanggal": "2026-12-08", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "madura mart", "metode": "Tunai (Cash)", "nominal": 62000, "catatan": ""}, {"id": "t40", "tanggal": "2026-12-09", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "gojek", "metode": "Transfer Bank / BCA", "nominal": 180000, "catatan": ""}, {"id": "t41", "tanggal": "2026-12-09", "jenis": "Pengeluaran", "kategori": "Operasional Kerja & Bensin", "deskripsi": "pertamina", "metode": "Tunai (Cash)", "nominal": 35000, "catatan": ""}, {"id": "t42", "tanggal": "2026-12-09", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "indogrosir", "metode": "Transfer Bank / BCA", "nominal": 79000, "catatan": ""}, {"id": "t43", "tanggal": "2026-12-09", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "pasar", "metode": "Tunai (Cash)", "nominal": 33000, "catatan": ""}, {"id": "t44", "tanggal": "2026-12-09", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura mart", "metode": "Tunai (Cash)", "nominal": 21000, "catatan": ""}, {"id": "t45", "tanggal": "2026-12-09", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "minum kerja", "metode": "Tunai (Cash)", "nominal": 10000, "catatan": ""}, {"id": "t46", "tanggal": "2026-12-10", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "gojek", "metode": "Transfer Bank / BCA", "nominal": 209000, "catatan": ""}, {"id": "t47", "tanggal": "2026-12-10", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "minum kerja", "metode": "Tunai (Cash)", "nominal": 5000, "catatan": ""}, {"id": "t48", "tanggal": "2026-12-10", "jenis": "Pengeluaran", "kategori": "Operasional Kerja & Bensin", "deskripsi": "pertamina", "metode": "Tunai (Cash)", "nominal": 35000, "catatan": ""}, {"id": "t49", "tanggal": "2026-12-10", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura mart", "metode": "Transfer Bank / BCA", "nominal": 65000, "catatan": ""}, {"id": "t50", "tanggal": "2026-12-10", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "pembalut", "metode": "Tunai (Cash)", "nominal": 18000, "catatan": ""}, {"id": "t51", "tanggal": "2026-12-10", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "pasar", "metode": "Tunai (Cash)", "nominal": 20000, "catatan": ""}, {"id": "t52", "tanggal": "2026-12-10", "jenis": "Pengeluaran", "kategori": "Hiburan & Lain-lain", "deskripsi": "pulsa listrik", "metode": "Transfer Bank / BCA", "nominal": 119000, "catatan": ""}, {"id": "t53", "tanggal": "2026-12-11", "jenis": "Pemasukan", "kategori": "Pendapatan Tambahan", "deskripsi": "ayah", "metode": "Transfer Bank / BCA", "nominal": 40000, "catatan": ""}, {"id": "t54", "tanggal": "2026-12-11", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "indogrosir", "metode": "Transfer Bank / BCA", "nominal": 26800, "catatan": ""}, {"id": "t55", "tanggal": "2026-12-12", "jenis": "Pemasukan", "kategori": "Pendapatan Tambahan", "deskripsi": "event badung united", "metode": "Transfer Bank / BCA", "nominal": 400000, "catatan": ""}, {"id": "t56", "tanggal": "2026-12-12", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura mart", "metode": "Transfer Bank / BCA", "nominal": 20000, "catatan": ""}, {"id": "t57", "tanggal": "2026-12-13", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura mart, tisu", "metode": "Transfer Bank / BCA", "nominal": 10000, "catatan": ""}, {"id": "t58", "tanggal": "2026-12-14", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "indogrosir", "metode": "Transfer Bank / BCA", "nominal": 173000, "catatan": ""}, {"id": "t59", "tanggal": "2026-12-14", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "king geprek, dagang lumpia", "metode": "Transfer Bank / BCA", "nominal": 40000, "catatan": ""}, {"id": "t60", "tanggal": "2026-12-14", "jenis": "Pengeluaran", "kategori": "Operasional Kerja & Bensin", "deskripsi": "pertamina", "metode": "Tunai (Cash)", "nominal": 35000, "catatan": ""}, {"id": "t61", "tanggal": "2026-12-14", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura mart", "metode": "Transfer Bank / BCA", "nominal": 14000, "catatan": ""}, {"id": "t62", "tanggal": "2026-12-15", "jenis": "Pemasukan", "kategori": "Pendapatan Tambahan", "deskripsi": "event badung united", "metode": "Transfer Bank / BCA", "nominal": 300000, "catatan": ""}, {"id": "t63", "tanggal": "2026-12-15", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "Bakso, martabak, terbul", "metode": "Tunai (Cash)", "nominal": 135000, "catatan": ""}, {"id": "t64", "tanggal": "2026-12-16", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "Indogrosir", "metode": "Transfer Bank / BCA", "nominal": 75000, "catatan": ""}, {"id": "t65", "tanggal": "2026-12-16", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura mart", "metode": "Tunai (Cash)", "nominal": 16000, "catatan": ""}, {"id": "t66", "tanggal": "2026-12-16", "jenis": "Pemasukan", "kategori": "Pendapatan Harian / Utama", "deskripsi": "gojek", "metode": "Transfer Bank / BCA", "nominal": 120000, "catatan": ""}, {"id": "t67", "tanggal": "2026-12-16", "jenis": "Pemasukan", "kategori": "Pendapatan Tambahan", "deskripsi": "kas bon gaji", "metode": "Transfer Bank / BCA", "nominal": 500000, "catatan": ""}, {"id": "t68", "tanggal": "2026-12-16", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "ack", "metode": "Transfer Bank / BCA", "nominal": 33000, "catatan": ""}, {"id": "t69", "tanggal": "2026-12-16", "jenis": "Pengeluaran", "kategori": "Makan & Minum", "deskripsi": "lumpia rebung", "metode": "Transfer Bank / BCA", "nominal": 53000, "catatan": ""}, {"id": "t70", "tanggal": "2026-12-16", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "salbutamol", "metode": "Transfer Bank / BCA", "nominal": 5000, "catatan": ""}, {"id": "t71", "tanggal": "2026-12-17", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura", "metode": "Tunai (Cash)", "nominal": 28000, "catatan": ""}, {"id": "t72", "tanggal": "2026-12-17", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "indogrosir", "metode": "Transfer Bank / BCA", "nominal": 58000, "catatan": ""}, {"id": "t73", "tanggal": "2026-12-17", "jenis": "Pengeluaran", "kategori": "Kos & Utilitas", "deskripsi": "listrik", "metode": "Transfer Bank / BCA", "nominal": 102000, "catatan": ""}, {"id": "t74", "tanggal": "2026-12-17", "jenis": "Pengeluaran", "kategori": "Tabungan & Dana Darurat", "deskripsi": "ganti layar hp", "metode": "Transfer Bank / BCA", "nominal": 266000, "catatan": ""}, {"id": "t75", "tanggal": "2026-12-18", "jenis": "Pemasukan", "kategori": "Pendapatan Tambahan", "deskripsi": "event", "metode": "Transfer Bank / BCA", "nominal": 150000, "catatan": ""}, {"id": "t76", "tanggal": "2026-12-18", "jenis": "Pengeluaran", "kategori": "Belanja & Kebutuhan Harian", "deskripsi": "madura", "metode": "Tunai (Cash)", "nominal": 14000, "catatan": ""}, {"id": "t77", "tanggal": "2026-12-18", "jenis": "Pemasukan", "kategori": "Pendapatan Tambahan", "deskripsi": "event", "metode": "Transfer Bank / BCA", "nominal": 150000, "catatan": ""}];
+    // Dikosongkan agar data pribadi tidak bocor di repositori GitHub Public
+    const INITIAL_TRANSACTIONS = [];
 
     let state = {
       transactions: [],
@@ -692,6 +862,7 @@
       incomeCats: [],
       methods: [],
       scriptUrl: "",
+      syncPin: "",
       autoSync: true,
       lastSync: "",
       pendingQueue: [],
@@ -700,7 +871,6 @@
       filters: { search: "", jenis: "all", kategori: "all", metode: "all" }
     };
     let isSyncing = false;
-
     let formJenis = "Pengeluaran";
     let cashflowChart = null;
     let categoryChart = null;
@@ -722,6 +892,7 @@
         state.incomeCats = saved.incomeCats || clone(DEFAULT_INCOME_CATS);
         state.methods = saved.methods || clone(DEFAULT_METHODS);
         state.scriptUrl = saved.scriptUrl || "";
+        state.syncPin = saved.syncPin || "";
         state.autoSync = saved.autoSync !== false;
         state.lastSync = saved.lastSync || "";
         state.pendingQueue = Array.isArray(saved.pendingQueue) ? saved.pendingQueue : [];
@@ -741,13 +912,13 @@
           incomeCats: state.incomeCats,
           methods: state.methods,
           scriptUrl: state.scriptUrl,
+          syncPin: state.syncPin,
           autoSync: state.autoSync,
           lastSync: state.lastSync,
           pendingQueue: state.pendingQueue
         }));
       } catch (e) {}
     }
-
 
     function updateSyncUI(statusText, tone = "neutral") {
       const badge = document.getElementById("sync-badge");
@@ -786,16 +957,22 @@
         if (!silent) showToast("Masukkan URL Apps Script dulu");
         return false;
       }
+      if (!state.syncPin) {
+        updateSyncUI("PIN belum diisi", "err");
+        if (!silent) showToast("Masukkan PIN rahasia dulu");
+        return false;
+      }
       if (isSyncing) return false;
       isSyncing = true;
       updateSyncUI("Menarik data...", "busy");
       try {
         const sep = state.scriptUrl.includes("?") ? "&" : "?";
-        const res = await fetch(`${state.scriptUrl}${sep}t=${Date.now()}`, { method: "GET" });
+        const url = `${state.scriptUrl}${sep}pin=${encodeURIComponent(state.syncPin)}&t=${Date.now()}`;
+        const res = await fetch(url, { method: "GET" });
         const data = await res.json();
         if (!data || !data.ok) throw new Error((data && data.error) || "Respon tidak valid");
 
-        if (Array.isArray(data.transactions) && data.transactions.length > 0) {
+        if (Array.isArray(data.transactions)) {
           state.transactions = data.transactions;
         }
         if (Array.isArray(data.expenseCats) && data.expenseCats.length > 0) {
@@ -823,7 +1000,7 @@
         return true;
       } catch (err) {
         updateSyncUI("Gagal sinkron", "err");
-        if (!silent) showToast("Gagal tarik data dari Sheets");
+        if (!silent) showToast(String(err.message || "Gagal tarik data dari Sheets"));
         return false;
       } finally {
         isSyncing = false;
@@ -831,13 +1008,14 @@
     }
 
     async function pushPayload(payload, queueOnFail = true) {
-      if (!isValidScriptUrl(state.scriptUrl)) return false;
+      if (!isValidScriptUrl(state.scriptUrl) || !state.syncPin) return false;
       updateSyncUI("Mengirim...", "busy");
       try {
+        const bodyData = Object.assign({}, payload, { pin: state.syncPin });
         const res = await fetch(state.scriptUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(bodyData)
         });
         const data = await res.json();
         if (!data || !data.ok) throw new Error((data && data.error) || "Push gagal");
@@ -856,7 +1034,7 @@
     }
 
     async function flushPendingQueue() {
-      if (!state.pendingQueue.length || !isValidScriptUrl(state.scriptUrl)) return;
+      if (!state.pendingQueue.length || !isValidScriptUrl(state.scriptUrl) || !state.syncPin) return;
       const items = [...state.pendingQueue];
       state.pendingQueue = [];
       for (const item of items) {
@@ -868,8 +1046,8 @@
     }
 
     async function pushAllToSheets() {
-      if (!isValidScriptUrl(state.scriptUrl)) {
-        showToast("Masukkan URL Apps Script dulu");
+      if (!isValidScriptUrl(state.scriptUrl) || !state.syncPin) {
+        showToast("Masukkan URL & PIN dulu");
         return;
       }
       const ok = await pushPayload({ action: "replace_all", transactions: state.transactions }, false);
@@ -885,8 +1063,7 @@
 
     function formatRp(num) {
       const n = Math.round(Number(num) || 0);
-      const sign = n < 0 ? "-" : "";
-      return sign + "Rp " + Math.abs(n).toLocaleString("id-ID");
+      return (n < 0 ? "-" : "") + "Rp " + Math.abs(n).toLocaleString("id-ID");
     }
 
     function parseDigits(str) {
@@ -905,15 +1082,13 @@
     function formatDateShort(iso) {
       if (!iso) return "-";
       const parts = iso.split("-");
-      if (parts.length !== 3) return iso;
-      return `${parts[2]}/${parts[1]}`;
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}` : iso;
     }
 
     function formatMonthLabel(ym) {
       if (ym === "all") return "Semua Bulan";
       const [y, m] = ym.split("-");
-      const d = new Date(Number(y), Number(m) - 1, 1);
-      return d.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+      return new Date(Number(y), Number(m) - 1, 1).toLocaleDateString("id-ID", { month: "long", year: "numeric" });
     }
 
     function showToast(msg) {
@@ -921,7 +1096,7 @@
       document.getElementById("toast-msg").textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
     function openConfirm(title, msg, onOk) {
@@ -956,7 +1131,6 @@
           renderAll();
         });
       });
-
       document.getElementById("header-period").textContent = `${formatMonthLabel(state.selectedPeriod)} • ${state.transactions.length} Transaksi`;
     }
 
@@ -978,9 +1152,7 @@
         b.classList.toggle("text-slate-500", !active);
       });
 
-      if (tab === "ringkasan") {
-        setTimeout(() => renderCharts(getPeriodTransactions()), 30);
-      }
+      if (tab === "ringkasan") setTimeout(() => renderCharts(getPeriodTransactions()), 30);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1044,7 +1216,6 @@
       document.getElementById("stat-top-cat").textContent = topEntry ? topEntry[0] : "-";
       document.getElementById("stat-top-cat-val").textContent = topEntry ? formatRp(topEntry[1]) : "Rp 0";
 
-      // Over budget alert
       const overList = state.expenseCats.filter(c => (expByCat[c.name] || 0) > c.target);
       const banner = document.getElementById("overbudget-banner");
       if (overList.length > 0) {
@@ -1058,23 +1229,19 @@
         banner.classList.add("hidden");
       }
 
-      // Recent 5 transactions
       const recent = [...txs].sort((a, b) => (b.tanggal || "").localeCompare(a.tanggal || "")).slice(0, 6);
       const recentEl = document.getElementById("recent-list");
       recentEl.innerHTML = recent.length
         ? recent.map(txRowHtml).join("")
-        : `<p class="text-xs text-slate-400 text-center py-6">Belum ada transaksi pada periode ini.</p>`;
+        : `<p class="text-xs text-slate-400 text-center py-6">Belum ada transaksi. Buka tab <strong>Sinkron</strong> untuk tarik data dari Google Sheets.</p>`;
       recentEl.querySelectorAll(".tx-row").forEach(btn => {
         btn.addEventListener("click", () => openTxModal(btn.dataset.editId));
       });
 
-      if (state.activeTab === "ringkasan") {
-        renderCharts(txs);
-      }
+      if (state.activeTab === "ringkasan") renderCharts(txs);
     }
 
     function renderCharts(txs) {
-      // Cashflow Chart
       const daily = {};
       txs.forEach(t => {
         if (!t.tanggal) return;
@@ -1083,19 +1250,15 @@
         else daily[t.tanggal].exp += t.nominal;
       });
       const dates = Object.keys(daily).sort();
-      const labels = dates.map(formatDateShort);
-      const incData = dates.map(d => daily[d].inc);
-      const expData = dates.map(d => daily[d].exp);
-
       const ctx1 = document.getElementById("chart-cashflow").getContext("2d");
       if (cashflowChart) cashflowChart.destroy();
       cashflowChart = new Chart(ctx1, {
         type: "bar",
         data: {
-          labels,
+          labels: dates.map(formatDateShort),
           datasets: [
-            { label: "Masuk", data: incData, backgroundColor: "#5eead4", borderRadius: 6, maxBarThickness: 18 },
-            { label: "Keluar", data: expData, backgroundColor: "#f4729f", borderRadius: 6, maxBarThickness: 18 }
+            { label: "Masuk", data: dates.map(d => daily[d].inc), backgroundColor: "#5eead4", borderRadius: 6, maxBarThickness: 18 },
+            { label: "Keluar", data: dates.map(d => daily[d].exp), backgroundColor: "#f4729f", borderRadius: 6, maxBarThickness: 18 }
           ]
         },
         options: {
@@ -1103,9 +1266,7 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: {
-              callbacks: { label: c => `${c.dataset.label}: ${formatRp(c.raw)}` }
-            }
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${formatRp(c.raw)}` } }
           },
           scales: {
             x: { grid: { display: false }, ticks: { font: { size: 10 } } },
@@ -1121,7 +1282,6 @@
         }
       });
 
-      // Category Doughnut Chart
       const expByCat = {};
       txs.filter(t => t.jenis === "Pengeluaran").forEach(t => {
         expByCat[t.kategori] = (expByCat[t.kategori] || 0) + t.nominal;
@@ -1148,13 +1308,8 @@
           maintainAspectRatio: false,
           cutout: "62%",
           plugins: {
-            legend: {
-              position: "bottom",
-              labels: { boxWidth: 10, padding: 8, font: { size: 10 } }
-            },
-            tooltip: {
-              callbacks: { label: c => `${c.label}: ${formatRp(c.raw)}` }
-            }
+            legend: { position: "bottom", labels: { boxWidth: 10, padding: 8, font: { size: 10 } } },
+            tooltip: { callbacks: { label: c => `${c.label}: ${formatRp(c.raw)}` } }
           }
         }
       });
@@ -1163,10 +1318,7 @@
     function populateFilterOptions() {
       const catSel = document.getElementById("filter-kategori");
       const curCat = catSel.value;
-      const allCats = [
-        ...state.expenseCats.map(c => c.name),
-        ...state.incomeCats.map(c => c.name)
-      ];
+      const allCats = [...state.expenseCats.map(c => c.name), ...state.incomeCats.map(c => c.name)];
       catSel.innerHTML = `<option value="all">Semua Kategori</option>` +
         allCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
       if (allCats.includes(curCat)) catSel.value = curCat;
@@ -1186,10 +1338,7 @@
         if (state.filters.jenis !== "all" && t.jenis !== state.filters.jenis) return false;
         if (state.filters.kategori !== "all" && t.kategori !== state.filters.kategori) return false;
         if (state.filters.metode !== "all" && t.metode !== state.filters.metode) return false;
-        if (q) {
-          const hay = `${t.deskripsi} ${t.kategori} ${t.catatan} ${t.metode}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && !`${t.deskripsi} ${t.kategori} ${t.catatan} ${t.metode}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
@@ -1207,7 +1356,7 @@
       const dates = Object.keys(grouped).sort().reverse();
       const wrap = document.getElementById("tx-grouped-list");
       if (!dates.length) {
-        wrap.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-pink-200/75">Tidak ada transaksi yang cocok dengan filter.</div>`;
+        wrap.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-pink-200/75">Tidak ada transaksi yang cocok.</div>`;
         return;
       }
 
@@ -1224,9 +1373,7 @@
                 ${dayExp > 0 ? `<span class="text-rose-600">-${formatRp(dayExp)}</span>` : ''}
               </div>
             </div>
-            <div class="px-4 divide-y divide-pink-100">
-              ${items.map(txRowHtml).join("")}
-            </div>
+            <div class="px-4 divide-y divide-pink-100">${items.map(txRowHtml).join("")}</div>
           </div>`;
       }).join("");
 
@@ -1255,13 +1402,10 @@
       bar.style.width = `${Math.min(100, pct)}%`;
       bar.className = `h-full rounded-full transition-all duration-300 ${pct > 100 ? 'bg-rose-500' : (pct > 80 ? 'bg-amber-500' : 'bg-brand-500')}`;
       const badge = document.getElementById("budget-overall-badge");
-      if (pct > 100) {
-        badge.textContent = "Melebihi Pagu";
-        badge.className = "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700";
-      } else {
-        badge.textContent = "Terkendali";
-        badge.className = "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700";
-      }
+      badge.textContent = pct > 100 ? "Melebihi Pagu" : "Terkendali";
+      badge.className = pct > 100
+        ? "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700"
+        : "text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700";
 
       const listEl = document.getElementById("budget-list");
       listEl.innerHTML = state.expenseCats.map(c => {
@@ -1297,12 +1441,10 @@
             </div>
           </div>`;
       }).join("");
-
       listEl.querySelectorAll(".edit-budget-btn").forEach(btn => {
         btn.addEventListener("click", () => openBudgetModal(btn.dataset.editBudget));
       });
 
-      // Income summary
       const incByCat = {};
       inc.forEach(t => { incByCat[t.kategori] = (incByCat[t.kategori] || 0) + t.nominal; });
       const totalInc = inc.reduce((a, b) => a + b.nominal, 0);
@@ -1326,9 +1468,11 @@
     function renderSettings() {
       const urlIn = document.getElementById("input-script-url");
       if (urlIn && document.activeElement !== urlIn) urlIn.value = state.scriptUrl || "";
+      const pinIn = document.getElementById("input-sync-pin");
+      if (pinIn && document.activeElement !== pinIn) pinIn.value = state.syncPin || "";
       const autoCb = document.getElementById("toggle-autosync");
       if (autoCb) autoCb.checked = !!state.autoSync;
-      if (isValidScriptUrl(state.scriptUrl)) {
+      if (isValidScriptUrl(state.scriptUrl) && state.syncPin) {
         updateSyncUI(state.pendingQueue.length ? "Menunggu koneksi" : "Siap sinkron", state.pendingQueue.length ? "err" : "ok");
       } else {
         updateSyncUI("Tersimpan lokal", "neutral");
@@ -1358,18 +1502,13 @@
       if (window.lucide) lucide.createIcons();
     }
 
-    // Modal Transaksi
     function setJenisToggle(j) {
       formJenis = j;
       document.querySelectorAll(".jenis-toggle").forEach(b => {
         const active = b.dataset.jenis === j;
-        if (active && j === "Pengeluaran") {
-          b.className = "jenis-toggle py-2 rounded-lg text-xs font-bold bg-rose-600 text-white shadow-sm transition";
-        } else if (active && j === "Pemasukan") {
-          b.className = "jenis-toggle py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition";
-        } else {
-          b.className = "jenis-toggle py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-700 transition";
-        }
+        if (active && j === "Pengeluaran") b.className = "jenis-toggle py-2 rounded-lg text-xs font-bold bg-rose-600 text-white shadow-sm transition";
+        else if (active && j === "Pemasukan") b.className = "jenis-toggle py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition";
+        else b.className = "jenis-toggle py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-700 transition";
       });
       const catSel = document.getElementById("tx-kategori");
       const list = j === "Pemasukan" ? state.incomeCats : state.expenseCats;
@@ -1379,7 +1518,6 @@
     function openTxModal(editId = null) {
       const metSel = document.getElementById("tx-metode");
       metSel.innerHTML = state.methods.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
-
       const delBtn = document.getElementById("btn-delete-tx");
       if (editId) {
         const tx = state.transactions.find(t => t.id === editId);
@@ -1420,7 +1558,6 @@
       document.getElementById("modal-budget").classList.remove("hidden");
     }
 
-    // CSV / TSV Export & Import
     function toCsvRows() {
       const header = ["ID Transaksi", "Tanggal", "Jenis Transaksi", "Kategori Pengeluaran", "Deskripsi Transaksi", "Metode Pembayaran", "Total Pengeluaran", "Keterangan / Catatan Tambahan"];
       const rows = [...state.transactions]
@@ -1430,8 +1567,7 @@
     }
 
     function exportCsv() {
-      const rows = toCsvRows();
-      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const csv = toCsvRows().map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1445,10 +1581,9 @@
     }
 
     function copyTsv() {
-      const rows = toCsvRows();
-      const tsv = rows.map(r => r.join("\t")).join("\n");
+      const tsv = toCsvRows().map(r => r.join("\t")).join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(tsv).then(() => showToast("Tabel disalin! Tempel ke Google Sheets")).catch(() => fallbackCopy(tsv));
+        navigator.clipboard.writeText(tsv).then(() => showToast("Tabel disalin!")).catch(() => fallbackCopy(tsv));
       } else {
         fallbackCopy(tsv);
       }
@@ -1461,12 +1596,7 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-        showToast("Tabel disalin! Tempel ke Google Sheets");
-      } catch (e) {
-        showToast("Gagal menyalin teks");
-      }
+      try { document.execCommand("copy"); showToast("Teks disalin!"); } catch (e) { showToast("Gagal menyalin teks"); }
       ta.remove();
     }
 
@@ -1496,7 +1626,6 @@
       if (s.includes("/")) {
         const p = s.split("/").map(x => parseInt(x, 10));
         if (p.length === 3) {
-          // Support DD/MM/YYYY or MM/DD/YYYY (sheet uses December 2026)
           let d = p[0], m = p[1], y = p[2];
           if (m > 12) { const tmp = d; d = m; m = tmp; }
           return `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
@@ -1510,10 +1639,7 @@
       reader.onload = e => {
         const lines = String(e.target.result || "").split(/\r?\n/).filter(l => l.trim());
         const headerIdx = lines.findIndex(l => l.toLowerCase().includes("jenis transaksi"));
-        if (headerIdx === -1) {
-          showToast("Format CSV tidak dikenali");
-          return;
-        }
+        if (headerIdx === -1) { showToast("Format CSV tidak dikenali"); return; }
         const imported = [];
         let prevDate = "2026-12-02";
         for (let i = headerIdx + 1; i < lines.length; i++) {
@@ -1534,10 +1660,7 @@
             catatan: (cols[7] || "").trim()
           });
         }
-        if (imported.length === 0) {
-          showToast("Tidak ada baris transaksi valid");
-          return;
-        }
+        if (!imported.length) { showToast("Tidak ada baris transaksi valid"); return; }
         state.transactions = imported;
         saveState();
         renderAll();
@@ -1546,24 +1669,15 @@
       reader.readAsText(file);
     }
 
-    // Event Wiring
     function bindEvents() {
-      document.querySelectorAll("[data-tab]").forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
-      document.querySelectorAll("[data-goto]").forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.goto));
-      });
+      document.querySelectorAll("[data-tab]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+      document.querySelectorAll("[data-goto]").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.goto)));
       document.getElementById("btn-mobile-add").addEventListener("click", () => openTxModal());
       document.getElementById("btn-desktop-add").addEventListener("click", () => openTxModal());
       document.getElementById("btn-close-tx").addEventListener("click", closeTxModal);
-      document.getElementById("modal-tx").addEventListener("click", e => {
-        if (e.target.id === "modal-tx") closeTxModal();
-      });
+      document.getElementById("modal-tx").addEventListener("click", e => { if (e.target.id === "modal-tx") closeTxModal(); });
 
-      document.querySelectorAll(".jenis-toggle").forEach(b => {
-        b.addEventListener("click", () => setJenisToggle(b.dataset.jenis));
-      });
+      document.querySelectorAll(".jenis-toggle").forEach(b => b.addEventListener("click", () => setJenisToggle(b.dataset.jenis)));
 
       const nomInput = document.getElementById("tx-nominal");
       nomInput.addEventListener("input", () => {
@@ -1572,9 +1686,7 @@
       });
       document.querySelectorAll(".quick-nom").forEach(b => {
         b.addEventListener("click", () => {
-          const cur = parseDigits(nomInput.value);
-          const next = cur + Number(b.dataset.addNom);
-          nomInput.value = next.toLocaleString("id-ID");
+          nomInput.value = (parseDigits(nomInput.value) + Number(b.dataset.addNom)).toLocaleString("id-ID");
         });
       });
 
@@ -1604,7 +1716,7 @@
         saveState();
         closeTxModal();
         renderAll();
-        if (state.autoSync && isValidScriptUrl(state.scriptUrl)) {
+        if (state.autoSync && isValidScriptUrl(state.scriptUrl) && state.syncPin) {
           pushPayload({ action: "upsert_tx", tx: payload });
         }
       });
@@ -1612,22 +1724,19 @@
       document.getElementById("btn-delete-tx").addEventListener("click", () => {
         const id = document.getElementById("tx-id").value;
         if (!id) return;
-        openConfirm("Hapus Transaksi?", "Transaksi ini akan dihapus permanen dari penyimpanan HP.", () => {
+        openConfirm("Hapus Transaksi?", "Transaksi ini akan dihapus permanen.", () => {
           state.transactions = state.transactions.filter(t => t.id !== id);
           saveState();
           closeTxModal();
           renderAll();
           showToast("Transaksi dihapus");
-          if (state.autoSync && isValidScriptUrl(state.scriptUrl)) {
+          if (state.autoSync && isValidScriptUrl(state.scriptUrl) && state.syncPin) {
             pushPayload({ action: "delete_tx", id });
           }
         });
       });
 
-      // Budget modal
-      document.getElementById("btn-close-budget").addEventListener("click", () => {
-        document.getElementById("modal-budget").classList.add("hidden");
-      });
+      document.getElementById("btn-close-budget").addEventListener("click", () => document.getElementById("modal-budget").classList.add("hidden"));
       const budInput = document.getElementById("budget-target-input");
       budInput.addEventListener("input", () => {
         const v = parseDigits(budInput.value);
@@ -1643,14 +1752,13 @@
           saveState();
           renderAll();
           showToast("Target anggaran diperbarui");
-          if (state.autoSync && isValidScriptUrl(state.scriptUrl)) {
+          if (state.autoSync && isValidScriptUrl(state.scriptUrl) && state.syncPin) {
             pushPayload({ action: "update_budget", name: cat.name, target: val });
           }
         }
         document.getElementById("modal-budget").classList.add("hidden");
       });
 
-      // Confirm modal
       document.getElementById("btn-confirm-cancel").addEventListener("click", () => {
         document.getElementById("modal-confirm").classList.add("hidden");
         confirmCallback = null;
@@ -1661,7 +1769,6 @@
         confirmCallback = null;
       });
 
-      // Filters
       const searchIn = document.getElementById("filter-search");
       const clearBtn = document.getElementById("btn-clear-search");
       searchIn.addEventListener("input", () => {
@@ -1677,45 +1784,27 @@
         renderTransaksi();
         if (window.lucide) lucide.createIcons();
       });
-      document.getElementById("filter-jenis").addEventListener("change", e => {
-        state.filters.jenis = e.target.value;
-        renderTransaksi();
-        if (window.lucide) lucide.createIcons();
-      });
-      document.getElementById("filter-kategori").addEventListener("change", e => {
-        state.filters.kategori = e.target.value;
-        renderTransaksi();
-        if (window.lucide) lucide.createIcons();
-      });
-      document.getElementById("filter-metode").addEventListener("change", e => {
-        state.filters.metode = e.target.value;
-        renderTransaksi();
-        if (window.lucide) lucide.createIcons();
-      });
+      document.getElementById("filter-jenis").addEventListener("change", e => { state.filters.jenis = e.target.value; renderTransaksi(); if (window.lucide) lucide.createIcons(); });
+      document.getElementById("filter-kategori").addEventListener("change", e => { state.filters.kategori = e.target.value; renderTransaksi(); if (window.lucide) lucide.createIcons(); });
+      document.getElementById("filter-metode").addEventListener("change", e => { state.filters.metode = e.target.value; renderTransaksi(); if (window.lucide) lucide.createIcons(); });
 
-
-      // Auto Sync Google Apps Script events
       document.getElementById("sync-badge").addEventListener("click", () => {
-        if (isValidScriptUrl(state.scriptUrl)) {
-          pullFromSheets(false);
-        } else {
-          switchTab("pengaturan");
-        }
+        if (isValidScriptUrl(state.scriptUrl) && state.syncPin) pullFromSheets(false);
+        else switchTab("pengaturan");
       });
       document.getElementById("btn-save-script-url").addEventListener("click", () => {
         const val = document.getElementById("input-script-url").value.trim();
-        if (val && !isValidScriptUrl(val)) {
-          showToast("URL harus dari script.google.com/.../exec");
-          return;
-        }
+        const pin = document.getElementById("input-sync-pin").value.trim();
+        if (val && !isValidScriptUrl(val)) { showToast("URL harus dari script.google.com/.../exec"); return; }
         state.scriptUrl = val;
+        state.syncPin = pin;
         saveState();
-        if (val) {
-          showToast("URL tersimpan! Menarik data...");
+        if (val && pin) {
+          showToast("Tersimpan! Menarik data...");
           pullFromSheets(false);
         } else {
           updateSyncUI("Tersimpan lokal", "neutral");
-          showToast("URL sinkronisasi dihapus");
+          showToast("Isi URL dan PIN dengan lengkap");
         }
       });
       document.getElementById("toggle-autosync").addEventListener("change", e => {
@@ -1727,15 +1816,12 @@
       document.getElementById("btn-push-now").addEventListener("click", () => pushAllToSheets());
       document.getElementById("btn-copy-gs").addEventListener("click", () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(APPS_SCRIPT_CODE)
-            .then(() => showToast("Code.gs disalin! Tempel di Apps Script"))
-            .catch(() => fallbackCopy(APPS_SCRIPT_CODE));
+          navigator.clipboard.writeText(APPS_SCRIPT_CODE).then(() => showToast("Code.gs disalin!")).catch(() => fallbackCopy(APPS_SCRIPT_CODE));
         } else {
           fallbackCopy(APPS_SCRIPT_CODE);
         }
       });
 
-      // Export / Import / Methods / Reset
       document.getElementById("btn-export-csv").addEventListener("click", exportCsv);
       document.getElementById("btn-copy-tsv").addEventListener("click", copyTsv);
       document.getElementById("input-import-csv").addEventListener("change", e => {
@@ -1756,14 +1842,14 @@
         inp.value = "";
       });
       document.getElementById("btn-reset-data").addEventListener("click", () => {
-        openConfirm("Reset Data?", "Semua perubahan lokal akan diganti kembali dengan snapshot asli Google Sheets (77 transaksi).", () => {
-          state.transactions = clone(INITIAL_TRANSACTIONS);
+        openConfirm("Bersihkan Data Lokal?", "Cache transaksi di HP akan dikosongkan. Kamu bisa tarik ulang dari Google Sheets kapan saja.", () => {
+          state.transactions = [];
           state.expenseCats = clone(DEFAULT_EXPENSE_CATS);
           state.incomeCats = clone(DEFAULT_INCOME_CATS);
           state.methods = clone(DEFAULT_METHODS);
           saveState();
           renderAll();
-          showToast("Data berhasil direset");
+          showToast("Data lokal dibersihkan");
         });
       });
     }
@@ -1773,52 +1859,10 @@
       bindEvents();
       switchTab("ringkasan");
       renderAll();
-      if (state.autoSync && isValidScriptUrl(state.scriptUrl)) {
+      if (state.autoSync && isValidScriptUrl(state.scriptUrl) && state.syncPin) {
         flushPendingQueue().then(() => pullFromSheets(true));
       }
     });
   </script>
-  <script>
-  </script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/URL_EXEC_KAMU/exec";
-
-// Contoh saat tombol "Tampilkan Data" diklik
-async function ambilData() {
-  const pin = document.getElementById("pinInput").value;
-  
-  const respon = await fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(pin)}`);
-  const hasil = await respon.json();
-  
-  if (hasil.status === "error") {
-    alert(hasil.message); // Muncul "PIN salah!"
-    return;
-  }
-  
-  console.log("Data transaksi:", hasil.data);
-  // Lanjutkan kode untuk menampilkan hasil.data ke tabel HTML kamu
-}
-
-// Contoh saat tombol "Simpan Transaksi" diklik
-async function simpanTransaksi() {
-  const pin = document.getElementById("pinInput").value;
-  
-  const dataKirim = {
-    pin: pin,
-    jenis: "Pengeluaran",
-    kategori: "Makan",
-    nominal: 25000,
-    catatan: "Makan siang"
-  };
-
-  // Pakai header text/plain agar browser tidak terkena blokir CORS preflight
-  const respon = await fetch(SCRIPT_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(dataKirim)
-  });
-  
-  const hasil = await respon.json();
-  alert(hasil.message);
-}
 </body>
 </html>
