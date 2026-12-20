@@ -1778,5 +1778,47 @@
       }
     });
   </script>
+  <script>
+  </script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/URL_EXEC_KAMU/exec";
+
+// Contoh saat tombol "Tampilkan Data" diklik
+async function ambilData() {
+  const pin = document.getElementById("pinInput").value;
+  
+  const respon = await fetch(`${SCRIPT_URL}?pin=${encodeURIComponent(pin)}`);
+  const hasil = await respon.json();
+  
+  if (hasil.status === "error") {
+    alert(hasil.message); // Muncul "PIN salah!"
+    return;
+  }
+  
+  console.log("Data transaksi:", hasil.data);
+  // Lanjutkan kode untuk menampilkan hasil.data ke tabel HTML kamu
+}
+
+// Contoh saat tombol "Simpan Transaksi" diklik
+async function simpanTransaksi() {
+  const pin = document.getElementById("pinInput").value;
+  
+  const dataKirim = {
+    pin: pin,
+    jenis: "Pengeluaran",
+    kategori: "Makan",
+    nominal: 25000,
+    catatan: "Makan siang"
+  };
+
+  // Pakai header text/plain agar browser tidak terkena blokir CORS preflight
+  const respon = await fetch(SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(dataKirim)
+  });
+  
+  const hasil = await respon.json();
+  alert(hasil.message);
+}
 </body>
 </html>
